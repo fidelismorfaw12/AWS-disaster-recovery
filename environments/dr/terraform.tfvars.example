@@ -1,0 +1,23 @@
+# DR Region Terraform Variables
+# Copy this file to terraform.tfvars and edit values for your environment.
+
+aws_region  = "eu-west-1"
+environment = "dr"
+vpc_cidr    = "10.1.0.0/16"
+availability_zones = ["eu-west-1a", "eu-west-1b", "eu-west-1c"]
+
+# IMPORTANT: Get this from the primary region's output after `terraform apply` on primary
+# Run: cd environments/primary && terraform output aurora_global_cluster_id
+global_cluster_id = "REPLACE_WITH_PRIMARY_OUTPUT"
+
+# IMPORTANT: Must match the bucket name used in primary's terraform.tfvars
+app_bucket_name = "dr-demo-app-dr-eu-west-1-YOURNAME"
+
+# DR uses smaller instances for cost savings (warm standby)
+app_instance_type = "t3.small"
+db_instance_class = "db.r6g.small"
+
+backup_retention_period = 14
+deletion_protection     = true
+
+alert_email = "oncall@yourcompany.com"

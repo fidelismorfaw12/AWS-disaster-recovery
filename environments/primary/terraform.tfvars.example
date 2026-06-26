@@ -1,0 +1,31 @@
+# Primary Region Terraform Variables
+# Copy this file to terraform.tfvars and edit values for your environment.
+
+aws_region   = "us-east-1"
+dr_region    = "eu-west-1"
+environment  = "primary"
+vpc_cidr     = "10.0.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b", "us-east-1c"]
+
+# IMPORTANT: Change these bucket names to be globally unique
+# S3 bucket names must be unique across ALL AWS accounts
+app_bucket_name    = "dr-demo-app-primary-us-east-1-YOURNAME"
+dr_app_bucket_name = "dr-demo-app-dr-eu-west-1-YOURNAME"
+
+# AMI ID - leave empty to use latest Amazon Linux 2023, or set to your Packer-built AMI
+app_ami_id = ""
+
+# EC2 instance type (primary runs full size)
+app_instance_type = "t3.medium"
+
+# Aurora instance class (primary runs full size)
+db_instance_class = "db.r6g.large"
+
+# Backup retention in days
+backup_retention_period = 14
+
+# Set to false only for tear-down. Production should always be true.
+deletion_protection = true
+
+# Email for alarm notifications
+alert_email = "oncall@yourcompany.com"

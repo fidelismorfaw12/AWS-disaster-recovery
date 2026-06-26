@@ -1,0 +1,16 @@
+# Global Route 53 variables
+# Copy to terraform.tfvars and fill in from primary and DR region outputs.
+
+# Your existing Route 53 hosted zone ID (find in Route 53 console, e.g. Z1D633PEXAMPLE)
+hosted_zone_id = "Z1D633PEXAMPLE"
+
+# The DNS record that will fail over (must be inside the hosted zone above)
+record_name = "app.yourdomain.com"
+
+# From primary region: cd environments/primary && terraform output
+primary_alb_dns       = "primary-alb-123456789.us-east-1.elb.amazonaws.com"
+primary_alb_zone_id   = "Z35SXDOTRQ7X7K"
+
+# From DR region: cd environments/dr && terraform output
+secondary_alb_dns     = "dr-alb-987654321.eu-west-1.elb.amazonaws.com"
+secondary_alb_zone_id = "Z32OUMX5QKXQYX"
